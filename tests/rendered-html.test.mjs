@@ -68,6 +68,20 @@ test("server-renders the registry page", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<title>Ryan &(?:amp;|#x27;)? ?Eleanor[^<]*<\/title>/i);
+  const rsc = html.replace(/\\"/g, '"').replace(/\\u0026/g, '&');
+  const hay = `${html}\n${rsc}`;
+  assert.match(hay, /Park Seven Registry/);
+  assert.match(hay, /Crate &(?:amp;)? Barrel Registry/);
+  assert.match(hay, /Amazon Registry/);
+  assert.match(hay, /https:\/\/www\.theparkseven\.com\/registry\.cfm\/61489\/Ehrman_Busker\/March-06-2027/);
+  assert.match(hay, /https:\/\/www\.crateandbarrel\.com\/gift-registry\/eleanor-ehrman-and-ryan-busker\/r7674177/);
+  assert.match(hay, /https:\/\/www\.amazon\.com\/wedding\/guest-view\/1OXIGTXCJKBK5/);
+  assert.equal([...rsc.matchAll(/"target":"_blank"/g)].length, 3, "expected three target=_blank links");
+  assert.equal([...rsc.matchAll(/"rel":"noopener noreferrer"/g)].length, 3, "expected three rel=noopener noreferrer links");
+  assert.match(hay, /\/images\/registry\/park-seven\.png/);
+  assert.match(hay, /\/images\/registry\/crate-and-barrel\.svg/);
+  assert.match(hay, /\/images\/registry\/amazon\.svg/);
+  assert.doesNotMatch(html, /Coming soon/);
 });
 
 test("returns 404 for the removed schedule page", async () => {
