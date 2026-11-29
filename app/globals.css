@@ -849,19 +849,55 @@ a:hover {
 /* =========================
    REGISTRY
    ========================= */
+.content-container--registry {
+  max-width: 1080px;
+}
+
+.registry-header {
+  text-align: center;
+}
+
+.registry-header h1 {
+  margin-bottom: 0;
+}
+
 .registry-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 32px;
-  margin-top: 48px;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .registry-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+}
+
+.registry-list > li {
+  display: flex;
 }
 
 .registry-card {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 220px;
+  padding: 36px 28px 32px;
   background: var(--ivory);
   border: 1px solid rgba(233, 160, 160, 0.2);
-  padding: 48px 32px;
   text-align: center;
-  transition: all 0.3s ease;
+  text-decoration: none;
+  color: var(--charcoal);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, color 0.3s ease;
 }
 
 .registry-card:hover {
@@ -869,44 +905,63 @@ a:hover {
   border-color: var(--blush-pink);
   box-shadow: 0 8px 24px rgba(233, 160, 160, 0.15);
   transform: translateY(-4px);
-}
-
-.registry-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  font-weight: 400;
-  margin: 0 0 12px;
   color: var(--charcoal);
 }
 
-.registry-card p {
-  font-family: 'Inter', sans-serif;
-  font-size: 16px;
-  color: var(--secondary-text);
-  margin: 0 0 24px;
-  line-height: 1.6;
+.registry-card:focus-visible {
+  outline: 2px solid var(--sage-green);
+  outline-offset: 3px;
 }
 
-.registry-link {
-  display: inline-block;
-  padding: 14px 32px;
-  background: var(--dusty-rose);
-  color: var(--white);
-  text-decoration: none;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
-  border: 2px solid var(--dusty-rose);
+.registry-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 112px;
 }
 
-.registry-link:hover {
-  background: var(--blush-pink);
-  border-color: var(--blush-pink);
-  color: var(--white);
-  transform: scale(1.05);
+.registry-logo:not(.registry-logo--mark) img {
+  height: 88px;
+}
+
+.registry-logo--mark {
+  height: 112px;
+  width: 120px;
+}
+
+.registry-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.registry-label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registry-card {
+    transition: none;
+  }
 }
 
 /* =========================
