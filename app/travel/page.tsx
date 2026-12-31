@@ -43,7 +43,7 @@ const MEALS: { title: string; id: string; places: Place[] }[] = [
           { street: "4033 Gollihar Rd", city: "Corpus Christi, TX 78411, USA", phone: "(361) 852-0040" },
         ],
         href: "https://lindasrestaurant.us/",
-        tagline: "Busker Favorite Dive Breakfast!",
+        tagline: "Busker's Favorite Dive Breakfast!",
         orders: [
           "Eleanor's: Two sausage, egg, and cheese tacos.",
           "Ryan's: Bacon, egg, and potato.",

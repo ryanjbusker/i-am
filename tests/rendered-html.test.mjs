@@ -142,7 +142,7 @@ test("server-renders the travel page with navigation, hotel links, and dining ca
   "Luciano's",
   "B&J's Pizza",
   "Gallery 41 Water's Edge Grill",
-  "Busker Favorite Dive Breakfast!",
+  "Busker's Favorite Dive Breakfast!",
   "Ehrman's Favorite Dive Breakfast!",
   "Eleanor's: Two sausage, egg, and cheese tacos.",
   "Ryan's: Bacon, egg, and potato.",
