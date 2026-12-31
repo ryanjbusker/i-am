@@ -66,7 +66,7 @@ test("save-the-date page has X-Robots-Tag header", async () => {
 });
 
 test("no pages link to save-the-date", async () => {
-  const pagesToCheck = ['/', '/photos', '/faq', '/registry'];
+  const pagesToCheck = ['/', '/photos', '/faq', '/travel', '/registry'];
   
   for (const page of pagesToCheck) {
     const response = await fetch(`${baseUrl}${page}`, { headers: { accept: "text/html" } });

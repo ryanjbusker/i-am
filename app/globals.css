@@ -1591,3 +1591,270 @@ a:hover {
     font-size: 15px;
   }
 }
+
+/* =========================
+   TRAVEL
+   ========================= */
+.content-page.travel-page {
+  background: var(--ivory);
+}
+
+.travel-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.travel-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.travel-header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(40px, 7vw, 56px);
+  font-weight: 400;
+  margin: 0 0 20px;
+  letter-spacing: 0.02em;
+  color: var(--charcoal);
+}
+
+.travel-header p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--secondary-text);
+}
+
+.travel-section + .travel-section {
+  margin-top: 72px;
+}
+
+.travel-section-title {
+  margin: 0 0 36px;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(32px, 5vw, 42px);
+  color: var(--charcoal);
+}
+
+.travel-meal + .travel-meal {
+  margin-top: 48px;
+}
+
+.travel-meal-title {
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(168, 184, 120, 0.35);
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-style: italic;
+  color: var(--charcoal);
+}
+
+.travel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.travel-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.travel-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+  padding: 44px 32px 40px;
+  background: var(--white);
+  border: 1px solid rgba(168, 184, 120, 0.25);
+  box-shadow: 0 8px 24px rgba(56, 54, 51, 0.04);
+  text-align: center;
+  color: var(--charcoal);
+  overflow-wrap: break-word;
+}
+
+.travel-card-label {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: var(--secondary-text);
+}
+
+.travel-card-name {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(24px, 2.7vw, 32px);
+  font-weight: 400;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  color: var(--charcoal);
+  text-wrap: balance;
+}
+
+.travel-card-locations {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.travel-card-contact {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.9;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: var(--charcoal);
+}
+
+.travel-card-contact span {
+  display: block;
+}
+
+.travel-card-contact .travel-card-phone {
+  margin-top: 6px;
+}
+
+.travel-card-contact .travel-card-location-label {
+  font-weight: 500;
+}
+
+.travel-card-action {
+  margin-top: auto;
+  padding-top: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.travel-card-button,
+.travel-card-button:visited {
+  display: inline-block;
+  max-width: 100%;
+  padding: 14px 32px;
+  border-radius: 0;
+  background: #000000;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+
+.travel-card-button:hover {
+  background: var(--charcoal);
+  color: #FFFFFF;
+}
+
+.travel-card-button:focus-visible {
+  outline: 2px solid var(--botanical-green);
+  outline-offset: 3px;
+}
+
+.travel-notes {
+  padding: 16px 12px 0;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--charcoal);
+}
+
+.travel-notes p {
+  margin: 0 0 4px;
+}
+
+.travel-notes .travel-notes-tagline {
+  font-style: italic;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 800px) {
+  .travel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .travel-item {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 0;
+    padding-bottom: 40px;
+  }
+
+  .travel-grid > .travel-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 12px);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-page.travel-page {
+    padding: 120px 16px 48px;
+  }
+
+  .travel-header {
+    margin-bottom: 48px;
+  }
+
+  .travel-header p {
+    font-size: 16px;
+  }
+
+  .travel-section + .travel-section {
+    margin-top: 64px;
+  }
+
+  .travel-card {
+    padding: 32px 18px;
+    gap: 18px;
+  }
+
+  .travel-card-name {
+    font-size: 23px;
+    letter-spacing: 0.12em;
+    padding-left: 0.12em;
+  }
+
+  .travel-card-contact {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
+  }
+
+  .travel-card-button,
+  .travel-card-button:visited {
+    padding: 13px 22px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+}

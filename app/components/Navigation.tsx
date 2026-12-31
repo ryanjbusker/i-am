@@ -10,6 +10,7 @@ export function Navigation() {
     { name: "Home", href: "/" },
     { name: "Photos", href: "/photos" },
     { name: "FAQ", href: "/faq" },
+    { name: "Travel", href: "/travel" },
     { name: "Registry", href: "/registry" },
   ];
 

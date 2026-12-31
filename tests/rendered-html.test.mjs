@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import test, { after, before } from "node:test";
@@ -87,4 +88,92 @@ test("server-renders the registry page", async () => {
 test("returns 404 for the removed schedule page", async () => {
   const response = await fetch(`${baseUrl}/schedule`, { headers: { accept: "text/html" } });
   assert.equal(response.status, 404);
+});
+
+test("server-renders the travel page with navigation, hotel links, and dining cards", async () => {
+  const response = await fetch(baseUrl + "/travel", { headers: { accept: "text/html" } });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Ryan &(?:amp;|#x27;)? ?Eleanor[^<]*<\/title>/i);
+  const rsc = html.replace(/\\"/g, '"').replace(/\\u0026/g, "&");
+
+  // The shared desktop and mobile menu renders only after the hamburger is opened.
+  const navigation = await readFile(new URL("../app/components/Navigation.tsx", import.meta.url), "utf8");
+  assert.match(navigation, /\{\s*name:\s*"Travel",\s*href:\s*"\/travel"\s*\}/);
+  assert.match(rsc, /"Navigation"/);
+  assert.match(rsc, /"className":"travel-header"/);
+
+  const expectedLinks = [
+  "https://bookings.omnihotels.com/event/corpus-christi/eleanor-and-ryan-wedding",
+  "https://www.marriott.com/event-reservations/reservation-link.mi?id=1798667720020&key=GRP&app=resvlink&_branch_match_id=1571223524282192124&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXTywo0MtNLCrKzC8p0UvOz9UvSi0uy0wtN7LPTLE1NLe0MDMzNzcyMDAyUMtOrbR1DwpQSywosAWpysnMy1arK0pNSy0qysxLj08qyi8vTi2ydc4oys9NBQA%2BYs8TYQAAAA%3D%3D",
+  "https://lindasrestaurant.us/",
+  "https://centralkitchencc.com/",
+  "https://www.lucyssnackbar.com/",
+  "https://hesterscafe.com/",
+  "https://www.executivesurfclub.com/",
+  "https://waterstreetoysterbar.com/",
+  "https://harrisonslanding.net/",
+  "https://www.lucianositalian.com/",
+  "https://bandjspizza.com/",
+  "https://www.gallery41cc.com/"
+];
+  const links = [...rsc.matchAll(/"href":"(https?:[^"]+)","target":"_blank","rel":"noopener noreferrer"/g)].map((m) => m[1]);
+  // Streamed sections can arrive out of order.
+  assert.deepEqual([...new Set(links)].sort(), [...expectedLinks].sort());
+  assert.equal([...rsc.matchAll(/"target":"_blank"/g)].length, [...rsc.matchAll(/"rel":"noopener noreferrer"/g)].length);
+  assert.ok((rsc.match(/"Book in our block"/g) || []).length >= 2);
+
+  const expectedTexts = [
+  "Hotel blocks",
+  "Taste of Our Home",
+  "Breakfast",
+  "Lunch",
+  "Dinner",
+  "Omni Corpus Christi Hotel",
+  "Residence Inn by Marriott Corpus Christi Downtown",
+  "Linda's Restaurant",
+  "Hi-Ho Restaurant",
+  "Central Kitchen",
+  "Lucy's Snackbar",
+  "Hester's Cafe",
+  "Executive Surf Club",
+  "Water Street Oyster Bar",
+  "Harrison's Landing",
+  "Luciano's",
+  "B&J's Pizza",
+  "Gallery 41 Water's Edge Grill",
+  "Busker Favorite Dive Breakfast!",
+  "Ehrman's Favorite Dive Breakfast!",
+  "Eleanor's: Two sausage, egg, and cheese tacos.",
+  "Ryan's: Bacon, egg, and potato.",
+  "Corpus Classic!",
+  "Anything on the menu!",
+  "Eleanor's: Lasagna or Chicken alfredo.",
+  "Ryan's: Pork Chops.",
+  "Ryan: Eat a whole large pizza of your choosing.",
+  "309 N Water St,",
+  "(361) 881-9448"
+];
+  for (const text of expectedTexts) {
+    assert.ok(rsc.includes(text), "expected travel page to include " + text);
+  }
+
+  const cards = [...rsc.matchAll(/\["\$","li","([^"]+)",\{"className":"travel-item"/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(cards)], [
+  "Omni Corpus Christi Hotel",
+  "Residence Inn by Marriott Corpus Christi Downtown",
+  "Linda's Restaurant",
+  "Hi-Ho Restaurant",
+  "Central Kitchen",
+  "Lucy's Snackbar",
+  "Hester's Cafe",
+  "Executive Surf Club",
+  "Water Street Oyster Bar",
+  "Harrison's Landing",
+  "Luciano's",
+  "B&J's Pizza",
+  "Gallery 41 Water's Edge Grill"
+]);
+  assert.ok(rsc.indexOf('"Hotel blocks"') < rsc.indexOf('"Taste of Our Home"'));
+  assert.doesNotMatch(html, /save-the-date/i);
 });
